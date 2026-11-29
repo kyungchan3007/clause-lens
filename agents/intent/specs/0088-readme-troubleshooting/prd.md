@@ -6,11 +6,11 @@
 - **관련 태스크**: 문서(README 트러블슈팅)
 
 ## 1. 문제 (Problem)
-README 트러블슈팅에 트러블슈팅이 아닌 폴더 구조가 섞여 있고, 외부 서비스(Google Vision · Railway)와 도구(Prisma)를 쓰며 겪은 실제 문제가 빠져 있다. 피그마 링크 이름이 "디자인"이라 서비스 소개 · 흐름까지 담긴 파일임이 드러나지 않는다.
+README 트러블슈팅에 트러블슈팅이 아닌 폴더 구조가 섞여 있고, 외부 서비스(Google Vision · Railway)를 쓰며 겪은 실제 문제가 빠져 있다. 피그마 링크 이름이 "디자인"이라 서비스 소개 · 흐름까지 담긴 파일임이 드러나지 않는다.
 
 ## 2. 목표 (Goals)
 - G1. 트러블슈팅에서 폴더 구조 제거
-- G2. Vision · Prisma · Railway 트러블슈팅 3건 추가 (문제 · 원인 · 해결)
+- G2. Vision · Railway 트러블슈팅 2건 추가 (문제 · 원인 · 해결)
 - G3. 피그마 링크 이름을 서비스 흐름 · 화면 설계가 드러나게 변경
 
 ## 3. 목표가 아닌 것 (Non-goals)
@@ -29,7 +29,7 @@ README 트러블슈팅에 트러블슈팅이 아닌 폴더 구조가 섞여 있�
 
 ### Acceptance
 - [x] 트러블슈팅에서 폴더 구조 제거
-- [x] Vision · Prisma · Railway 트러블슈팅 3건 추가 (근거: spec 0021 · JOURNAL #14 · #29)
+- [x] Vision · Railway 트러블슈팅 2건 추가 (근거: spec 0021 · JOURNAL #29)
 - [x] 피그마 링크 이름 변경
 - [x] `checks.sh` PASS
 

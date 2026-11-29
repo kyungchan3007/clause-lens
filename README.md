@@ -120,17 +120,6 @@
 </details>
 
 <details>
-<summary><b>Prisma: pnpm 모노레포에서 클라이언트가 초기화되지 않던 문제</b></summary>
-
-<br>
-
-- **문제:** API 부팅 시 `@prisma/client did not initialize` 오류가 발생했습니다.
-- **원인:** pnpm이 TypeScript peer 버전별로 `@prisma/client`를 두 벌 설치해, 생성된 클라이언트와 실제로 import한 클라이언트가 달랐습니다.
-- **해결:** Prisma generator의 출력 경로를 `packages/db/generated/client`로 고정하고, API와 Worker는 `@clause-lens/db` 패키지에서만 import하도록 통일했습니다.
-
-</details>
-
-<details>
 <summary><b>Railway · 스토리지: 잘못된 전제의 설계와 로컬 MinIO 기동 실패</b></summary>
 
 <br>
