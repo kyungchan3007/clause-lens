@@ -54,6 +54,7 @@
 | TASK-U3b | 결과 화면 "전체 보기" 드래그 바텀시트 (전체화면 조항 스크롤·접기) | 14 순서 3 후속 | [0063](../intent/specs/0063-result-sheet/) | Claude | **done** (#169/PR#170 머지 — DragSheet 공용 승격·2스냅·a11y 테스트·시뮬 실측 collapsed/full/드래그) | TASK-U3 |
 | TASK-U4 | 마이페이지 리디자인 (시안 정렬 + 공용 ScreenHeader) | 14 순서 4 | [0064](../intent/specs/0064-profile-redesign/) | Claude | **done** (#171/PR#172 머지 — Claude 설계 토론·ScreenHeader 공용·ListRow tone·네이티브→커스텀 헤더·checks.sh PASS·시뮬 육안 후속) | TASK-U2b |
 | TASK-U5 | 최근목록 리디자인 (시안 정렬 + ScreenHeader 소비) | 14 순서 5 | [0065](../intent/specs/0065-recent-redesign/) | Claude | **done** (#173/PR#174 머지 — ScreenHeader 소비·부제 헤더 이동·empty EmptyState·checks.sh PASS·시뮬 육안 완료 2026-10-07) | TASK-U4 |
+| TASK-D1 | 공부반장 포맷으로 ClauseLens 피그마 작성 (지금 앱 화면 옮기기 · 전체 구성) | 디자인 산출물 | [0086](../intent/specs/0086-figma-design-file/) | Claude | **done** (#211 머지 — 피그마 `wYeK57FwSW8DGgNWV3QGog` 17페이지 · 화면 39 · `docs/design/figma-map.md` · 실기기 대조 후속) | – |
 
 > BrandHeader·Notice·card shadow는 선제 공통화하지 않고 **순서1(홈 리디자인)**에서 실제 소비 확인 후 도입(Codex·0012 승격 스펙).
 
