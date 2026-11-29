@@ -26,9 +26,10 @@
 
 ## 2. 주요 기능
 
-<p align="center"><img src="docs/images/demo.gif" width="300" alt="분석 진행부터 결과 화면 구역 탭까지 시연" /></p>
-
-<p align="center"><sub>분석 진행 → 결과 → 원본 이미지 위 구역 탭</sub></p>
+| 계약서 분석 | 최근 분석 보기 |
+| --- | --- |
+| <img src="docs/images/demo-analyze.gif" width="260" alt="홈에서 갤러리로 계약서를 선택해 분석 완료까지 진행하는 시연" /> | <img src="docs/images/demo-recent.gif" width="260" alt="홈에서 최근 분석을 열어 지난 분석 결과를 보는 시연" /> |
+| 홈 → 갤러리 선택 → 분석 → 완료 | 홈 → 최근 분석 → 결과 확인 |
 
 <img src="docs/images/00-hero.png" width="100%" alt="로그인, 홈, 원본 이미지 위 위험 조항 하이라이트" />
 
