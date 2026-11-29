@@ -129,3 +129,17 @@
 - **해결:** 프로덕션은 Railway의 관리형 Storage Bucket으로 바꿔 10GB 기준 검토 비용을 월 약 $4.5~6.5에서 약 $0.15로 줄였고, 로컬 MinIO는 Homebrew 네이티브 실행으로 우회했습니다. 두 저장소 모두 S3 호환 `StoragePort`로 격리해 두어 환경변수만 바꾸고 코드는 그대로 유지했습니다.
 
 </details>
+
+## 6. 폴더 구조
+
+```
+apps/mobile         Expo, React Native 앱 (Feature-Sliced Design)
+apps/api            NestJS API 서버 (인증, 문서, 업로드, 분석 요청)
+apps/worker         OCR Worker (BullMQ 소비자)
+packages/contracts  zod 계약 (api와 mobile 공유 타입, 런타임 검증)
+packages/db         Prisma 스키마, 분석과 보관 상태 전이
+packages/tokens     디자인 토큰
+packages/ui         공유 UI 컴포넌트
+packages/config     공통 설정
+agents              설계, 규칙 문서
+```
