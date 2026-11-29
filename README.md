@@ -4,7 +4,7 @@
 
 **계약서를 촬영하면 확인이 필요한 조항을 원본 이미지 위에 표시하는 모바일 앱**
 
-[🎨 디자인 (Figma)](https://www.figma.com/design/wYeK57FwSW8DGgNWV3QGog)
+[🧭 서비스 흐름 · 화면 설계 (Figma)](https://www.figma.com/design/wYeK57FwSW8DGgNWV3QGog)
 
 ![expo](https://img.shields.io/badge/Expo_React_Native-000020?logo=expo&logoColor=white)
 ![skia](https://img.shields.io/badge/RN_Skia-FF5252)
@@ -109,20 +109,34 @@
 </details>
 
 <details>
-<summary><b>폴더 구조</b></summary>
+<summary><b>Google Vision: 재시도할 때마다 OCR이 다시 호출될 수 있던 문제</b></summary>
 
 <br>
 
-```
-apps/mobile         Expo, React Native 앱 (Feature-Sliced Design)
-apps/api            NestJS API 서버 (인증, 문서, 업로드, 분석 요청)
-apps/worker         OCR Worker (BullMQ 소비자)
-packages/contracts  zod 계약 (api와 mobile 공유 타입, 런타임 검증)
-packages/db         Prisma 스키마, 분석과 보관 상태 전이
-packages/tokens     디자인 토큰
-packages/ui         공유 UI 컴포넌트
-packages/config     공통 설정
-agents              설계, 규칙 문서
-```
+- **문제:** 분석 단계(Claude)가 실패해 작업을 재시도하면 Vision OCR까지 매번 다시 호출되어 비용이 반복될 수 있었습니다.
+- **원인:** 재시도가 항상 OCR부터 다시 시작하는 구조였고, 설계 검토에서 일시 오류와 영구 실패를 나누지 않으면 실패 원인과 무관하게 재시도가 반복된다는 점을 확인했습니다.
+- **해결:** OCR 결과를 페이지와 리비전 단위로 저장하고, 저장된 결과가 있으면 Vision을 다시 호출하지 않도록 했습니다(호출 카운터로 재호출 없음 확인). 5xx, 429, 타임아웃은 일시 오류로 재시도하고, 이미지 거부와 손상은 영구 실패로 분류해 불필요한 재시도를 막았습니다.
+
+</details>
+
+<details>
+<summary><b>Prisma: pnpm 모노레포에서 클라이언트가 초기화되지 않던 문제</b></summary>
+
+<br>
+
+- **문제:** API 부팅 시 `@prisma/client did not initialize` 오류가 발생했습니다.
+- **원인:** pnpm이 TypeScript peer 버전별로 `@prisma/client`를 두 벌 설치해, 생성된 클라이언트와 실제로 import한 클라이언트가 달랐습니다.
+- **해결:** Prisma generator의 출력 경로를 `packages/db/generated/client`로 고정하고, API와 Worker는 `@clause-lens/db` 패키지에서만 import하도록 통일했습니다.
+
+</details>
+
+<details>
+<summary><b>Railway · 스토리지: 잘못된 전제의 설계와 로컬 MinIO 기동 실패</b></summary>
+
+<br>
+
+- **문제:** 처음에는 "Railway에는 Volume만 있다"는 전제로 프로덕션에서 MinIO를 직접 운영하도록 설계했습니다. 이후 MinIO 배포 정책이 바뀌어 이미지 익명 pull이 막히면서 docker-compose로 로컬 환경을 처음부터 띄울 수 없게 됐습니다.
+- **원인:** 인프라 선택지를 확인하지 않은 채 설계했고, 로컬 환경이 외부 이미지 배포 정책에 의존하고 있었습니다.
+- **해결:** 프로덕션은 Railway의 관리형 Storage Bucket으로 바꿔 10GB 기준 검토 비용을 월 약 $4.5~6.5에서 약 $0.15로 줄였고, 로컬 MinIO는 Homebrew 네이티브 실행으로 우회했습니다. 두 저장소 모두 S3 호환 `StoragePort`로 격리해 두어 환경변수만 바꾸고 코드는 그대로 유지했습니다.
 
 </details>
