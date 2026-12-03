@@ -9,7 +9,6 @@ export type { Box } from "@clause-lens/contracts";
 export type ClauseRisk = ClauseRiskLevel;
 
 // 분석 파이프라인의 교차 테이블 상태 전이 — api·worker 공유 단일 소스.
-// 설계: agents/intent/specs/0020-analysis-request-polling.md §③·§⑤, 0021-ocr-risk-analysis.md §③·§⑤
 // 규칙: 문서 상태 전이는 여기(도메인 전이 계약)로만. worker→api import 금지를 이 함수로 대체.
 
 // 분석 완료 결과 재열람 보관 기한(일). completedAt + 이 일수 = retainUntil.

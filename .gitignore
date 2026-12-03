@@ -49,13 +49,16 @@ android
 # db 공유 함수 빌드 산출물(@clause-lens/db/analysis)
 packages/db/analysis/
 
-# 하네스 자동 기록(미배정 — 태스크 폴더 없을 때)
-agents/harness/hooks/.unassigned.jsonl
-# 자동 기록(trace.auto) — spec 폴더 밖(#154, 브랜치 전환 잔재 방지)
-.harness/trace/
-# 과거 잔재(spec 폴더 안 자동 기록) — 남아 있어도 커밋되지 않게 유지
-agents/intent/specs/**/trace.auto.jsonl
-agents/harness/hooks/.recall-state.json*
+# 로컬 작업 전용(에이전트 하네스·IDE·캐시) — 공개 저장소에서 제외, 로컬에만 유지(#218)
+.harness/
+agents/
+AGENTS.md
+CLAUDE.md
+.claude/
+.githooks/
+.idea/
+.pnpm-store/
+docs/design/
 
 # Turborepo local cache (regenerable)
 .turbo/

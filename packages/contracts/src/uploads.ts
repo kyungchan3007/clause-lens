@@ -1,7 +1,6 @@
 import { z } from "zod";
 
 // 업로드(presign/complete) 계약 — 앱↔API 단일 소스(타입 + 런타임 검증).
-// 설계: agents/intent/specs/0018-uploads-presign.md
 
 // ── 상수(서버·클라 공유) ──
 export const ALLOWED_IMAGE_MIME = [

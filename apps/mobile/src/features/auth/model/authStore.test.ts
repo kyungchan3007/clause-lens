@@ -5,7 +5,7 @@ import * as authApi from "../api/authApi";
 import * as secureSession from "../lib/secureSession";
 import { useAuthStore } from "./authStore";
 
-const USER = { id: "u1", provider: "KAKAO", email: null, displayName: "박경찬" };
+const USER = { id: "u1", provider: "KAKAO", email: null, displayName: "홍길동" };
 
 describe("authStore", () => {
   beforeEach(() => {

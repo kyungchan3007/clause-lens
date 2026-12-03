@@ -138,7 +138,6 @@ model Page {
 }
 
 // ── 분석 파이프라인 (#16 / TASK-003) ──
-// 설계: agents/intent/specs/0020-analysis-request-polling.md
 // job 모델 A(resumable 단일 job). DB = 접수·상태의 진실, 큐 = 실행 전달 수단.
 
 enum AnalysisJobStatus {
@@ -196,7 +195,6 @@ model PageAnalysis {
 }
 
 // ── OCR·위험조항 결과 (#68 / TASK-004 4a) ──
-// 설계: agents/intent/specs/0021-ocr-risk-analysis.md
 // 결과는 pageId+revision 귀속(재분석·다른 job에서도 동일). OCR=Vision 좌표, 분석=Claude 판단.
 
 enum ClauseRiskLevel {
@@ -261,7 +259,6 @@ model Clause {
 }
 
 // ── 자격(무료 분석 횟수) 집행 (TASK-005 / #90) ──
-// 설계: agents/intent/specs/0027-entitlement-enforcement/
 // 정책(#79): done만 1회 차감 · partial/failed/invalid_image 무차감 · 멱등키 AnalysisJob.id · 사용자당 3회.
 // 집행: 접수 시 예약(freeReserved++) → terminal에서 done=확정(consumed) / 그 외=해제(released).
 

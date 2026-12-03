@@ -34,13 +34,13 @@ describe("AuthService", () => {
         provider: "KAKAO",
         providerUserId: "123",
         email: "a@b.com",
-        displayName: "박경찬",
+        displayName: "홍길동",
       });
       prisma.user.upsert.mockResolvedValue({
         id: "u1",
         provider: "KAKAO",
         email: "a@b.com",
-        displayName: "박경찬",
+        displayName: "홍길동",
       });
       prisma.refreshToken.create.mockResolvedValue({});
 
@@ -62,7 +62,7 @@ describe("AuthService", () => {
       expect(result).toEqual({
         accessToken: "access-jwt",
         refreshToken: "refresh-raw",
-        user: { id: "u1", provider: "KAKAO", email: "a@b.com", displayName: "박경찬" },
+        user: { id: "u1", provider: "KAKAO", email: "a@b.com", displayName: "홍길동" },
       });
       expect(tokens.signAccessToken).toHaveBeenCalledWith("u1", "KAKAO");
     });

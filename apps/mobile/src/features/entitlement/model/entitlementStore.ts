@@ -9,7 +9,6 @@ import {
 import { fetchEntitlement } from "../api/entitlementApi";
 
 // 무료 분석 잔량 상태. "서버가 진실의 기준" — freeRemaining을 표시만(앱이 −1 선반영·0으로 차단 금지).
-// 설계: agents/intent/specs/0029-app-entitlement-display/ (Codex 토론 반영)
 //  - 계정 격리: 요청 시작 시 generation 캡처 → 응답 반영 전 비교(계정 바뀌면 폐기).
 //  - 겹친 refresh: in-flight면 pending만 세우고 완료 후 1회 더(과거 응답이 최신을 못 덮게).
 //  - 표시 정책: 최초 loading(0 대체 금지)·최초 error·재조회 실패는 기존 값+staleError.

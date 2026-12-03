@@ -141,5 +141,4 @@ packages/db         Prisma 스키마, 분석과 보관 상태 전이
 packages/tokens     디자인 토큰
 packages/ui         공유 UI 컴포넌트
 packages/config     공통 설정
-agents              설계, 규칙 문서
 ```
