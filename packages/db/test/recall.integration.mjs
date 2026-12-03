@@ -4,7 +4,6 @@
 //   DATABASE_URL="postgresql://clauselens:clauselens@localhost:5432/clauselens" \
 //     pnpm --filter @clause-lens/db exec prisma migrate deploy
 //   DATABASE_URL=... node packages/db/test/recall.integration.mjs
-// 설계: agents/intent/specs/0030-recall-documents-list/
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { PrismaClient } from "../generated/client/index.js";

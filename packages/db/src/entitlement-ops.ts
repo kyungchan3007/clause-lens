@@ -8,7 +8,6 @@ import {
 } from "./subscription-ops";
 
 // 무료 분석 횟수 집행 — api·worker 공유 도메인 전이 계약.
-// 설계: agents/intent/specs/0027-entitlement-enforcement/
 // 정책(#79): done만 1회 차감 · partial/failed/invalid 무차감 · 멱등키 AnalysisJob.id · 사용자당 3회.
 // 흐름: 접수 시 예약(reserve) → terminal에서 done=확정(consume) / 그 외=해제(release).
 

@@ -10,7 +10,7 @@ describe("authApi", () => {
     const result = {
       accessToken: "a",
       refreshToken: "r",
-      user: { id: "u1", provider: "KAKAO", email: null, displayName: "박경찬" },
+      user: { id: "u1", provider: "KAKAO", email: null, displayName: "홍길동" },
     };
     global.fetch = jest.fn().mockResolvedValue({
       ok: true,
@@ -35,7 +35,7 @@ describe("authApi", () => {
   });
 
   it("fetchMe는 Bearer 토큰으로 조회하고 user 반환", async () => {
-    const user = { id: "u1", provider: "KAKAO", email: null, displayName: "박경찬" };
+    const user = { id: "u1", provider: "KAKAO", email: null, displayName: "홍길동" };
     global.fetch = jest.fn().mockResolvedValue({
       ok: true,
       json: async () => user,
@@ -78,7 +78,7 @@ describe("authApi", () => {
     const result = {
       accessToken: "a2",
       refreshToken: "r2",
-      user: { id: "u1", provider: "KAKAO", email: null, displayName: "박경찬" },
+      user: { id: "u1", provider: "KAKAO", email: null, displayName: "홍길동" },
     };
     global.fetch = jest.fn().mockResolvedValue({
       ok: true,

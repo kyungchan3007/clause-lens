@@ -7,14 +7,7 @@
     "typecheck": "turbo run typecheck",
     "lint": "turbo run lint",
     "build": "turbo run build",
-    "mobile": "pnpm --filter @clause-lens/mobile",
-    "check": "bash agents/harness/evals/checks.sh",
-    "issue-link": "node agents/harness/evals/issue-link.mjs",
-    "request": "node agents/harness/evals/request.mjs",
-    "issue-sync": "node agents/harness/evals/issue-sync.mjs",
-    "usage": "node agents/harness/usage/usage.mjs",
-    "prepare": "git config core.hooksPath .githooks || true",
-    "metrics": "node agents/harness/metrics/metrics.mjs"
+    "mobile": "pnpm --filter @clause-lens/mobile"
   },
   "devDependencies": {
     "turbo": "^2.0.0"

@@ -1,7 +1,6 @@
 import { z } from "zod";
 
 // 자격(무료 분석 횟수) 계약 — 앱↔API 단일 소스(타입 + 런타임 검증).
-// 설계: agents/intent/specs/0027-entitlement-enforcement/
 // 원칙: "서버가 진실의 기준" — 앱은 차감을 판단하지 않고 아래 값을 표시만 한다.
 
 // 잔량 = freeGranted - freeConsumed - freeReserved (음수 방지, 0 하한).

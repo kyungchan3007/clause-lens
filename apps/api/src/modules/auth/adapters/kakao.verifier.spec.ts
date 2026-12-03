@@ -14,7 +14,7 @@ describe("KakaoVerifier", () => {
       ok: true,
       json: async () => ({
         id: 123,
-        kakao_account: { email: "a@b.com", profile: { nickname: "박경찬" } },
+        kakao_account: { email: "a@b.com", profile: { nickname: "홍길동" } },
       }),
     });
     global.fetch = fetchMock as unknown as typeof fetch;
@@ -31,7 +31,7 @@ describe("KakaoVerifier", () => {
       provider: "KAKAO",
       providerUserId: "123",
       email: "a@b.com",
-      displayName: "박경찬",
+      displayName: "홍길동",
     });
   });
 

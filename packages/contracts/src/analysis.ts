@@ -3,7 +3,6 @@ import { z } from "zod";
 import { documentStatusSchema } from "./uploads";
 
 // 분석 요청·상태 폴링 계약 — 앱↔API 단일 소스(타입 + 런타임 검증).
-// 설계: agents/intent/specs/0020-analysis-request-polling.md
 // 원칙: 요청·결과 분리(jobId 즉시), 응답 shape는 POST·GET·SSE 동일(transport-무관).
 
 // ── 상태 enum (DB enum과 문자열 일치) ──
